@@ -1,13 +1,11 @@
 import pygame
-from circleshape import *
+from circleshape import CircleShape
 from constants import *
 
 class Player(CircleShape):
     def __init__(self, x, y):
-        self.x = x
-        self.y = y
-        self.rotation = 0
         super().__init__(x, y, PLAYER_RADIUS)
+        self.rotation = 0
 
     def triangle(self):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
@@ -16,11 +14,8 @@ class Player(CircleShape):
         b = self.position - forward * self.radius - right
         c = self.position - forward * self.radius + right
 
-        # print(f"triangle, a:{a}, b:{b}, c:{c}")
-        # print(f"type of point a:{type(a)}")
         return [a, b, c]
 
     def draw(self, screen):
         points = [tuple(point) for point in self.triangle()]
-        # print(f"points:{points}")
-        pygame.draw.polygon(screen, (255, 255, 255), points, 2)
+        pygame.draw.polygon(screen, "white", points, 2)
