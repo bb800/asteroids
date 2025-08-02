@@ -1,4 +1,5 @@
 import pygame
+import sys
 from constants import *
 from player import Player
 from asteroid import Asteroid
@@ -30,6 +31,10 @@ def main():
 
     # update the entire group
     updatable.update(dt)
+    for asteroid in asteroids:
+      if player.hasCollidedWith(asteroid):
+        print("Game over!")
+        sys.exit()
 
     screen.fill("black")
 
